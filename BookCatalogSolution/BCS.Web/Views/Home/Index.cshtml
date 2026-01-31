@@ -1,0 +1,136 @@
+﻿@{
+    ViewData["Title"] = "Home";
+}
+
+<!-- Custom Styles to match the Book Catalog Theme -->
+<style>
+    .hero-section {
+        background: linear-gradient(135deg, #4e73df 0%, #224abe 100%);
+        color: white;
+        padding: 100px 0;
+        border-radius: 0 0 50px 50px;
+        margin-bottom: 50px;
+    }
+
+    .feature-card {
+        border: none;
+        border-radius: 15px;
+        transition: transform 0.3s ease;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+
+    .icon-box {
+        width: 60px;
+        height: 60px;
+        background: #f8f9fc;
+        color: #4e73df;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 12px;
+        margin-bottom: 20px;
+        font-size: 24px;
+    }
+</style>
+
+<!-- Hero Section -->
+<div class="hero-section text-center shadow-lg">
+    <div class="container">
+        <h1 class="display-3 fw-bold mb-3">Master Your Library</h1>
+        <p class="lead mb-5 opacity-75">The most efficient way to catalog, manage, and track your personal or professional book collection.</p>
+
+        @if (User.Identity.IsAuthenticated)
+        {
+            <div class="d-flex justify-content-center gap-3">
+                <a asp-controller="Book" asp-action="Index" class="btn btn-light btn-lg px-4 fw-bold text-primary shadow">
+                    <i class="bi bi-collection-play me-2"></i>Go to Bookshelf
+                </a>
+                <a asp-controller="Book" asp-action="Upsert" class="btn btn-outline-light btn-lg px-4">
+                    <i class="bi bi-plus-circle me-2"></i>Add New Book
+                </a>
+            </div>
+        }
+        else
+        {
+            <div class="d-flex justify-content-center gap-3">
+                <a asp-controller="Account" asp-action="Login" class="btn btn-light btn-lg px-5 fw-bold text-primary shadow">
+                    <i class="bi bi-box-arrow-in-right me-2"></i>Login Now
+                </a>
+                <a asp-controller="Account" asp-action="Register" class="btn btn-outline-light btn-lg px-5">
+                    Register
+                </a>
+            </div>
+        }
+    </div>
+</div>
+
+<!-- Features Section -->
+<div class="container mb-5">
+    <div class="row text-center mb-5">
+        <div class="col-12">
+            <h2 class="fw-bold">Why Use BCS Catalog?</h2>
+            <p class="text-muted">Powerful features to help you keep track of every detail.</p>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <!-- Feature 1 -->
+        <div class="col-md-4">
+            <div class="card h-100 p-4 feature-card">
+                <div class="icon-box shadow-sm">
+                    <i class="bi bi-lightning-charge-fill"></i>
+                </div>
+                <h4 class="fw-bold">Fast CRUD</h4>
+                <p class="text-muted">Quickly Create, Read, Update, and Delete book entries with a seamless and intuitive user interface.</p>
+            </div>
+        </div>
+
+        <!-- Feature 2 -->
+        <div class="col-md-4">
+            <div class="card h-100 p-4 feature-card">
+                <div class="icon-box shadow-sm">
+                    <i class="bi bi-search"></i>
+                </div>
+                <h4 class="fw-bold">Smart Search</h4>
+                <p class="text-muted">Instantly find any book by its title or author using our optimized filtering and sorting system.</p>
+            </div>
+        </div>
+
+        <!-- Feature 3 -->
+        <div class="col-md-4">
+            <div class="card h-100 p-4 feature-card">
+                <div class="icon-box shadow-sm">
+                    <i class="bi bi-shield-lock-fill"></i>
+                </div>
+                <h4 class="fw-bold">Secure Access</h4>
+                <p class="text-muted">Your data is protected. Only registered administrators can manage and modify the book catalog.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Quick Stats / Welcome Back for Logged in Users -->
+@if (User.Identity.IsAuthenticated)
+{
+    <div class="container py-5 border-top">
+        <div class="row align-items-center">
+            <div class="col-md-6">
+                <h3 class="fw-bold">Welcome back, @User.Identity.Name!</h3>
+                <p class="text-muted">You have full administrative access to the system. You can now add new authors, update prices, and organize the library catalog.</p>
+            </div>
+            <div class="col-md-6 text-md-end">
+                <div class="card bg-light border-0 p-4 d-inline-block shadow-sm">
+                    <div class="text-center">
+                        <h5 class="mb-0 text-primary fw-bold">Ready to manage?</h5>
+                        <p class="small text-muted mb-3">Check your latest collection updates.</p>
+                        <a asp-controller="Book" asp-action="Index" class="btn btn-primary px-4">View All Books</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}
